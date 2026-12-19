@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>위어뮤즈디광안 1 · 7층 1.5룸 인테리어 & 배치 스튜디오</title>
+  <meta name="description" content="위어뮤즈디광안 1 7층 1.5룸 오피스텔 실측 구조도, 기본 오픈형 6안 및 2-2-1 계단형 오픈 선반 공간분리 6안 배치 시뮬레이션 & 3D 인테리어 렌더링 대시보드" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-canvas: #F7F6F2;
+      --ink: #1C1E21;
+      --oak: #B5885A;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .blueprint-bg {
+      background-color: #FAF9F6;
+      background-image:
+        linear-gradient(to right, rgba(168, 162, 158, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 162, 158, 0.16) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .zone-shape {
+      cursor: pointer;
+      transition: fill 0.18s ease, stroke 0.18s ease, opacity 0.18s ease;
+    }
+    .zone-shape:hover {
+      filter: brightness(0.97);
+    }
+    .zone-active {
+      stroke: #2563eb !important;
+      stroke-width: 3 !important;
+    }
+    .rotate-stage {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+    .toggle-btn {
+      transition: all 0.15s ease;
+    }
+    .toggle-btn[data-active="true"] {
+      background-color: #1C1E21;
+      color: #ffffff;
+      border-color: #1C1E21;
+    }
+    .cat-tab {
+      transition: all 0.18s ease;
+    }
+    .cat-tab[data-active="true"] {
+      background-color: #1C1E21;
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(28, 30, 33, 0.16);
+    }
+    .preset-btn {
+      transition: all 0.16s ease;
+    }
+    .preset-btn[data-active="true"] {
+      background-color: #1C1E21;
+      color: #ffffff;
+      border-color: #1C1E21;
+      box-shadow: 0 2px 8px rgba(28, 30, 33, 0.16);
+    }
+    .zone-pill[data-active="true"] {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .mo-tab[data-active="true"] {
+      background-color: #1C1E21;
+      color: #ffffff;
+    }
+    .fade-img {
+      transition: opacity 0.22s ease;
+    }
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .flow-line {
+      stroke-dasharray: 7 5;
+      animation: dashFlow 1.2s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-20 lg:pb-10">
+
+  <!-- Sticky Top Navigation -->
+  <nav class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-7 h-7 rounded-lg bg-[#1C1E21] text-white flex items-center justify-center text-xs font-bold shrink-0">W</span>
+        <div class="truncate">
+          <span class="font-bold text-sm sm:text-base tracking-tight text-stone-900">위어뮤즈디광안 1 · 7F</span>
+          <span class="hidden sm:inline-block ml-2 text-xs text-stone-400 font-medium">1.5룸 인테리어 스튜디오</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <a href="#studio-section" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition">배치 스튜디오</a>
+        <a href="#furniture-section" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition">확정 가구</a>
+        <a href="#analytics-section" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition">공간 분석</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-6">
+
+    <!-- Hero Banner & KPI Strip -->
+    <header class="bg-white rounded-3xl border border-stone-200/80 shadow-sm p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/80">
+              Warm Minimal · 화이트 &amp; 오크
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600">
+              3D 스캔 실측 기반
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/70">
+              기본 6안 + 오픈 선반 6안 (총 12종)
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-3xl font-bold tracking-tight text-stone-900">
+            1.5룸 구조도 &amp; 12종 배치 시뮬레이터
+          </h1>
+          <p class="text-xs sm:text-sm text-stone-500 max-w-2xl leading-relaxed">
+            확정된 가구 세트를 유지한 <strong>기본 오픈형 6안</strong>과, <strong>2-2-1 계단형 오픈 선반(약 120×80×30cm)</strong>으로 채광을 살리며 공간을 나눈 <strong>오픈 선반 분리형 6안</strong>을 탭으로 비교해 보세요.
+          </p>
+        </div>
+
+        <button id="btn-hero-gallery" class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#1C1E21] text-white hover:bg-stone-800 transition shadow-sm shrink-0">
+          <span>3D 렌더링 전체 보기</span>
+          <span class="opacity-70">⤢</span>
+        </button>
+      </div>
+
+      <!-- Compact 4-Metric KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+        <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200/70 px-3.5 py-3">
+          <p class="text-[11px] font-medium text-stone-500">총 깊이 (창가~현관)</p>
+          <p class="mt-0.5 text-lg sm:text-xl font-bold text-stone-900">10.1<span class="text-xs font-medium text-stone-400 ml-0.5">m</span></p>
+          <p class="text-[10px] text-stone-400">4.2 + 4.7 + 1.2m</p>
+        </div>
+        <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200/70 px-3.5 py-3">
+          <p class="text-[11px] font-medium text-stone-500">메인 방 실측</p>
+          <p class="mt-0.5 text-lg sm:text-xl font-bold text-blue-600">14.28<span class="text-xs font-medium text-stone-400 ml-0.5">㎡</span></p>
+          <p class="text-[10px] text-stone-400">약 4.32평 (3.4×4.2m)</p>
+        </div>
+        <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200/70 px-3.5 py-3">
+          <p class="text-[11px] font-medium text-stone-500">드레스룸 · 욕실</p>
+          <p class="mt-0.5 text-lg sm:text-xl font-bold text-stone-900">1.2<span class="text-xs text-stone-400">m /</span> 3.3<span class="text-xs font-medium text-stone-400 ml-0.5">m</span></p>
+          <p class="text-[10px] text-stone-400">욕실 1.3 + 2.0m</p>
+        </div>
+        <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200/70 px-3.5 py-3">
+          <p class="text-[11px] font-medium text-stone-500">추정 전용 합계</p>
+          <p class="mt-0.5 text-lg sm:text-xl font-bold text-stone-900">~28.8<span class="text-xs font-medium text-stone-400 ml-0.5">㎡</span></p>
+          <p class="text-[10px] text-stone-400">약 8.7평 (참고치)</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Studio Section: Category Tabs + Layout Selector + Synced 3D Render & 2D Floorplan -->
+    <section id="studio-section" class="space-y-4 scroll-mt-20">
+
+      <!-- Category Tabs + Preset Selector Card -->
+      <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-3.5 sm:p-4 space-y-3.5">
+
+        <!-- Top-Level Category Tab Switcher -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-stone-100/90 border border-stone-200/70">
+          <button id="cat-tab-base" class="cat-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-stone-600 flex items-center justify-center gap-1.5" data-cat="base" data-active="true">
+            <span>기본 오픈형</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-black/10">6안</span>
+          </button>
+          <button id="cat-tab-shelf" class="cat-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-stone-600 flex items-center justify-center gap-1.5" data-cat="shelf" data-active="false">
+            <span>오픈 선반 분리형</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-black/10">6안</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <span id="preset-strip-title" class="text-xs font-bold text-stone-800">기본 오픈형 배치안 선택 (1~6)</span>
+          <span class="text-[11px] text-stone-400 hidden sm:inline">버튼이나 썸네일을 누르면 2D 평면도와 3D 렌더링이 동시에 바뀝니다</span>
+        </div>
+
+        <!-- Horizontal scrollable pill strip (dynamically populated per active tab) -->
+        <div id="preset-btn-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 snap-x"></div>
+
+        <!-- Active Layout Pro/Con Banner -->
+        <div id="preset-summary" class="rounded-xl bg-[#FAF9F6] border border-stone-200/70 px-3.5 py-2.5 text-xs leading-relaxed flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+          <span id="preset-note" class="font-semibold text-stone-900"></span>
+          <span id="preset-procon" class="text-stone-500"></span>
+        </div>
+
+        <!-- Mobile-only View Switcher (3D Render vs 2D Plan) -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-stone-100 lg:hidden">
+          <button id="mo-tab-render" class="mo-tab py-2 rounded-lg text-xs font-semibold text-stone-600 transition" data-active="true">3D 렌더링</button>
+          <button id="mo-tab-plan" class="mo-tab py-2 rounded-lg text-xs font-semibold text-stone-600 transition" data-active="false">2D 실측 평면도</button>
+        </div>
+      </div>
+
+      <!-- Main Split Workspace: On Mobile toggled by tabs, on Desktop side-by-side -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- 3D Render Panel (First on mobile, Right column on desktop) -->
+        <div id="panel-render" class="lg:col-span-5 xl:col-span-5 lg:order-2 space-y-5">
+          <div id="render-card" class="bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden">
+            <div class="px-4 sm:px-5 py-3.5 border-b border-stone-100 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <h2 class="text-sm font-bold text-stone-900">3D 인테리어 렌더링</h2>
+                  <span id="render-cat-badge" class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-stone-100 text-stone-600">기본형</span>
+                </div>
+                <p id="render-subtitle" class="text-[11px] text-stone-500 truncate">1 · 확정 기본형</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btn-card-prev" class="w-8 h-8 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 text-xs font-bold flex items-center justify-center" title="이전 배치">‹</button>
+                <button id="btn-card-next" class="w-8 h-8 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 text-xs font-bold flex items-center justify-center" title="다음 배치">›</button>
+                <button id="btn-open-lightbox" class="px-2.5 h-8 rounded-lg text-[11px] font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 transition">
+                  확대 ⤢
+                </button>
+              </div>
+            </div>
+
+            <div class="p-3.5 sm:p-4 space-y-3">
+              <div id="render-img-box" class="relative rounded-2xl overflow-hidden bg-stone-100 border border-stone-200/70 cursor-pointer group select-none">
+                <img id="render-main-img" src="" alt="배치 3D 렌더링" class="fade-img w-full h-auto object-cover transition duration-300 group-hover:scale-[1.01]" />
+                <div class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm text-white text-[10px] font-medium pointer-events-none">
+                  좌우 스와이프 · 탭하여 확대
+                </div>
+                <div id="render-empty-state" class="hidden py-16 px-4 text-center text-xs text-stone-400">
+                  위에서 1~6번 배치안을 선택하면 3D 렌더링이 표시됩니다.
+                </div>
+              </div>
+
+              <!-- 6-thumbnail switcher (dynamically populated per active tab) -->
+              <div class="grid grid-cols-6 gap-1.5" id="render-thumbs"></div>
+            </div>
+          </div>
+
+          <!-- Zone Detail Inspector Card -->
+          <div class="bg-white rounded-3xl border border-stone-200/80 shadow-sm p-5 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span id="detail-badge" class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                  스캔 치수 확인
+                </span>
+                <h2 id="detail-title" class="mt-1.5 text-base sm:text-lg font-bold text-stone-900">
+                  메인 방 (거실·침실)
+                </h2>
+                <p id="detail-subtitle" class="text-xs text-stone-500 mt-0.5">
+                  3.4m × 4.2m · 약 14.28㎡ (4.32평)
+                </p>
+              </div>
+              <div id="detail-icon" class="w-10 h-10 rounded-xl bg-stone-100 flex items-center justify-center text-lg shrink-0">
+                🛏️
+              </div>
+            </div>
+
+            <p id="detail-desc" class="text-xs sm:text-sm text-stone-600 leading-relaxed"></p>
+
+            <div>
+              <h3 class="text-[11px] font-semibold text-stone-400 uppercase tracking-wider mb-2">확인된 설비 · 마감</h3>
+              <ul id="detail-features" class="space-y-1.5 text-xs text-stone-700"></ul>
+            </div>
+
+            <div class="bg-[#FAF9F6] rounded-2xl p-3.5 border border-stone-200/60">
+              <h3 class="text-xs font-semibold text-stone-800 mb-1">💡 활용 팁</h3>
+              <p id="detail-tip" class="text-xs text-stone-600 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2D Floor Plan Panel (Second on mobile via tab, Left column on desktop) -->
+        <div id="panel-plan" class="hidden lg:block lg:col-span-7 xl:col-span-7 lg:order-1 bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden">
+          <!-- Floorplan Top Toolbar -->
+          <div class="px-4 sm:px-5 py-3.5 border-b border-stone-100 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button class="zone-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-white text-stone-600" data-zone="main" data-active="true">메인 방</button>
+                <button class="zone-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-white text-stone-600" data-zone="dress" data-active="false">드레스룸</button>
+                <button class="zone-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-white text-stone-600" data-zone="kitchen" data-active="false">주방·복도</button>
+                <button class="zone-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-white text-stone-600" data-zone="bath" data-active="false">욕실</button>
+                <button class="zone-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-white text-stone-600" data-zone="entry" data-active="false">현관</button>
+              </div>
+            </div>
+
+            <!-- Layer Toggles -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-dims" class="toggle-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50" data-active="true">치수선</button>
+              <button id="btn-fixtures" class="toggle-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50" data-active="true">설비·콘센트</button>
+              <button id="btn-flow" class="toggle-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50" data-active="false">동선·시야</button>
+              <button id="btn-rotate" class="toggle-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50" data-active="false">↻ 회전 (<span id="rotate-label">창가 ↑</span>)</button>
+            </div>
+          </div>
+
+          <!-- SVG Blueprint Stage -->
+          <div class="blueprint-bg p-3 sm:p-5 flex items-center justify-center overflow-hidden">
+            <div id="svg-wrapper" class="w-full max-w-[560px]">
+              <svg id="floorplan-svg" viewBox="0 0 540 725" class="w-full h-auto select-none">
+                <defs>
+                  <pattern id="woodPattern" width="16" height="44" patternUnits="userSpaceOnUse">
+                    <rect width="16" height="44" fill="#f7efe2" />
+                    <line x1="16" y1="0" x2="16" y2="44" stroke="#e8dbc7" stroke-width="1" />
+                    <line x1="0" y1="22" x2="16" y2="22" stroke="#ecdfcd" stroke-width="0.6" />
+                  </pattern>
+                  <pattern id="corridorWood" width="14" height="38" patternUnits="userSpaceOnUse">
+                    <rect width="14" height="38" fill="#f5ede0" />
+                    <line x1="14" y1="0" x2="14" y2="38" stroke="#e5d7c1" stroke-width="0.9" />
+                  </pattern>
+                  <pattern id="tilePattern" width="14" height="14" patternUnits="userSpaceOnUse">
+                    <rect width="14" height="14" fill="#e5e9ef" />
+                    <path d="M 14 0 L 0 0 0 14" fill="none" stroke="#cfd6e0" stroke-width="0.8" />
+                  </pattern>
+                  <pattern id="dressPattern" width="12" height="12" patternUnits="userSpaceOnUse">
+                    <rect width="12" height="12" fill="#f3ebe1" />
+                    <line x1="0" y1="12" x2="12" y2="12" stroke="#e6d8c8" stroke-width="0.7" />
+                  </pattern>
+                  <pattern id="shaftPattern" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="10" height="10" fill="#eef1f5" />
+                    <line x1="0" y1="0" x2="0" y2="10" stroke="#cbd5e1" stroke-width="2" />
+                  </pattern>
+                  <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#2563eb" />
+                  </marker>
+                  <marker id="tickMark" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto">
+                    <line x1="3" y1="0" x2="3" y2="6" stroke="#64748b" stroke-width="1.4" />
+                  </marker>
+                  <marker id="arrowDim" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 1 2 L 6 4 L 1 6" fill="none" stroke="#475569" stroke-width="1.2" />
+                  </marker>
+                </defs>
+
+                <g id="plan-rotatable" class="rotate-stage" style="transform-origin: 270px 362px;">
+                  <g opacity="0.7">
+                    <rect x="150" y="18" width="230" height="24" rx="4" fill="#e7e5e0" stroke="#d6d3cd" stroke-width="1" />
+                    <text x="265" y="34" text-anchor="middle" font-size="10" fill="#57534e" font-weight="500">맞은편 건물 외벽 / 창호 뷰 (실외)</text>
+                  </g>
+
+                  <rect x="275" y="376" width="124" height="72" fill="url(#shaftPattern)" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3" />
+                  <text x="337" y="410" text-anchor="middle" font-size="9" fill="#64748b" font-weight="500">벽체 / PS·외곽 단차</text>
+                  <text x="337" y="423" text-anchor="middle" font-size="8" fill="#94a3b8">(미사용 구획)</text>
+
+                  <!-- 1. MAIN ROOM -->
+                  <g id="zone-main" class="zone-group" data-zone="main">
+                    <rect id="shape-main" x="178" y="95" width="177" height="218" fill="url(#woodPattern)" stroke="#334155" stroke-width="4" class="zone-shape zone-active" />
+                    <g class="zone-label" style="pointer-events:none;">
+                      <rect x="220" y="181" width="93" height="42" rx="8" fill="rgba(255,255,255,0.88)" stroke="#cbd5e1" stroke-width="0.8" />
+                      <text x="266.5" y="199" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">메인 방</text>
+                      <text x="266.5" y="214" text-anchor="middle" font-size="9.5" fill="#475569">3.4m × 4.2m</text>
+                    </g>
+                  </g>
+
+                  <!-- 2. DRESS ROOM -->
+                  <g id="zone-dress" class="zone-group" data-zone="dress">
+                    <rect id="shape-dress" x="262" y="313" width="108" height="63" fill="url(#dressPattern)" stroke="#334155" stroke-width="3.5" class="zone-shape" />
+                    <rect x="270" y="357" width="92" height="14" fill="#d6c2a8" stroke="#a68d70" stroke-width="0.8" />
+                    <line x1="274" y1="364" x2="358" y2="364" stroke="#78634a" stroke-width="1.2" />
+                    <rect x="334" y="320" width="28" height="32" fill="#e6d6c3" stroke="#b39b80" stroke-width="0.8" />
+                    <text x="316" y="341" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" style="pointer-events:none;">드레스룸</text>
+                    <text x="316" y="353" text-anchor="middle" font-size="8.5" fill="#64748b" style="pointer-events:none;">깊이 1.2m</text>
+                  </g>
+
+                  <!-- 3. KITCHEN & CORRIDOR -->
+                  <g id="zone-kitchen" class="zone-group" data-zone="kitchen">
+                    <rect id="shape-kitchen" x="196" y="313" width="66" height="244" fill="url(#corridorWood)" stroke="#334155" stroke-width="3.5" class="zone-shape" />
+                    <rect x="160" y="370" width="36" height="156" fill="#ffffff" stroke="#334155" stroke-width="2.5" />
+                    <rect x="164" y="374" width="28" height="44" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1" />
+                    <text x="178" y="399" text-anchor="middle" font-size="7" fill="#475569" transform="rotate(-90 178 399)">냉장고장</text>
+                    <rect x="164" y="421" width="28" height="101" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.9" />
+                    <rect x="169" y="468" width="18" height="26" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="0.9" />
+                    <circle cx="178" cy="481" r="2" fill="#475569" />
+                    <rect x="169" y="431" width="18" height="24" rx="2" fill="#334155" />
+                    <circle cx="178" cy="439" r="3.5" fill="none" stroke="#94a3b8" stroke-width="0.8" />
+                    <circle cx="178" cy="449" r="2.8" fill="none" stroke="#94a3b8" stroke-width="0.8" />
+                    <text x="229" y="432" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" style="pointer-events:none;">주방·복도</text>
+                    <text x="229" y="446" text-anchor="middle" font-size="8.5" fill="#64748b" style="pointer-events:none;">길이 4.7m</text>
+                  </g>
+
+                  <!-- 4. BATHROOM -->
+                  <g id="zone-bath" class="zone-group" data-zone="bath">
+                    <path id="shape-bath" d="M 262 448 L 398 448 L 398 516 L 352 516 L 352 620 L 262 620 Z" fill="url(#tilePattern)" stroke="#334155" stroke-width="3.5" class="zone-shape" />
+                    <line x1="264" y1="516" x2="352" y2="516" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3" />
+                    <ellipse cx="373" cy="472" rx="9" ry="12" fill="#ffffff" stroke="#64748b" stroke-width="1" />
+                    <rect x="364" y="454" width="18" height="9" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="1" />
+                    <rect x="364" y="492" width="26" height="19" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="1" />
+                    <ellipse cx="377" cy="501.5" rx="7" ry="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8" />
+                    <rect x="275" y="544" width="64" height="64" rx="4" fill="rgba(186,230,253,0.22)" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="3 2" />
+                    <circle cx="307" cy="576" r="4" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+                    <text x="307" y="483" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" style="pointer-events:none;">욕실</text>
+                    <text x="307" y="496" text-anchor="middle" font-size="8.2" fill="#475569" style="pointer-events:none;">1.3m + 2.0m</text>
+                    <text x="307" y="596" text-anchor="middle" font-size="8" fill="#64748b" style="pointer-events:none;">샤워/습식 구간</text>
+                  </g>
+
+                  <!-- 5. ENTRY -->
+                  <g id="zone-entry" class="zone-group" data-zone="entry">
+                    <rect id="shape-entry" x="196" y="557" width="66" height="63" fill="#e2e8f0" stroke="#334155" stroke-width="3.5" class="zone-shape" />
+                    <rect x="198" y="562" width="14" height="50" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+                    <text x="234" y="587" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b" style="pointer-events:none;">현관</text>
+                    <text x="234" y="599" text-anchor="middle" font-size="8.2" fill="#64748b" style="pointer-events:none;">1.2m</text>
+                  </g>
+
+                  <!-- WINDOWS & DOORS -->
+                  <g>
+                    <rect x="196" y="90" width="141" height="10" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+                    <line x1="243" y1="90" x2="243" y2="100" stroke="#0369a1" stroke-width="1.2" />
+                    <line x1="290" y1="90" x2="290" y2="100" stroke="#0369a1" stroke-width="1.2" />
+                    <line x1="196" y1="95" x2="337" y2="95" stroke="#0369a1" stroke-width="0.7" />
+                  </g>
+                  <g>
+                    <rect x="200" y="309" width="58" height="8" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.6" />
+                    <line x1="229" y1="309" x2="229" y2="317" stroke="#0f172a" stroke-width="1.2" />
+                  </g>
+                  <g>
+                    <rect x="268" y="309" width="78" height="8" fill="#78716c" fill-opacity="0.55" stroke="#0f172a" stroke-width="1.6" />
+                    <line x1="307" y1="309" x2="307" y2="317" stroke="#0f172a" stroke-width="1.2" />
+                  </g>
+                  <rect x="259" y="476" width="6" height="34" fill="#e5e9ef" stroke="#475569" stroke-width="1.2" />
+                  <g>
+                    <rect x="208" y="617" width="42" height="7" fill="#1e293b" />
+                    <path d="M 229 642 L 229 628" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrowDim)" />
+                    <text x="229" y="655" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">출입구 (현관문)</text>
+                  </g>
+
+                  <!-- FIXTURES LAYER -->
+                  <g id="layer-fixtures">
+                    <rect x="234" y="108" width="66" height="16" rx="2" fill="#f8fafc" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2" />
+                    <text x="267" y="119" text-anchor="middle" font-size="7.5" fill="#475569" font-weight="600">천장 AC</text>
+                    <rect x="190" y="108" width="28" height="14" rx="2" fill="#f8fafc" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2 2" />
+                    <text x="204" y="118" text-anchor="middle" font-size="6.3" fill="#64748b">환기</text>
+                    <rect x="347" y="120" width="7" height="22" rx="1" fill="#fecaca" stroke="#dc2626" stroke-width="1" />
+                    <text x="362" y="134" text-anchor="start" font-size="7.5" fill="#dc2626" font-weight="600">완강기</text>
+                    <rect x="180" y="254" width="6" height="16" rx="1" fill="#bfdbfe" stroke="#2563eb" stroke-width="0.9" />
+                    <text x="172" y="264" text-anchor="end" font-size="7.2" fill="#1d4ed8">월패드·스위치</text>
+                    <rect x="347" y="246" width="6" height="24" rx="1" fill="#e2e8f0" stroke="#475569" stroke-width="0.9" />
+                    <text x="360" y="261" text-anchor="start" font-size="7.2" fill="#475569">분전반·통신함</text>
+                    <circle cx="352" cy="176" r="2.8" fill="#10b981" />
+                    <circle cx="182" cy="176" r="2.8" fill="#10b981" />
+                    <circle cx="352" cy="285" r="2.8" fill="#10b981" />
+                    <text x="360" y="179" font-size="6.8" fill="#059669">콘센트</text>
+                    <circle cx="316" cy="332" r="4" fill="#fef08a" stroke="#ca8a04" stroke-width="0.8" />
+                  </g>
+
+                  <!-- DYNAMIC FURNITURE LAYER -->
+                  <g id="layer-furniture"></g>
+
+                  <!-- FLOW LAYER -->
+                  <g id="layer-flow" style="display:none; pointer-events:none;">
+                    <path d="M 229 614 L 229 295 L 266 250 L 266 132" fill="none" stroke="#2563eb" stroke-width="2.5" class="flow-line" marker-end="url(#arrowBlue)" />
+                    <path d="M 266 266 Q 305 268 312 325" fill="none" stroke="#d97706" stroke-width="2" class="flow-line" />
+                    <path d="M 229 493 L 280 493" fill="none" stroke="#0891b2" stroke-width="2" class="flow-line" />
+                    <rect x="36" y="556" width="112" height="58" rx="8" fill="rgba(255,255,255,0.92)" stroke="#cbd5e1" stroke-width="0.9" />
+                    <line x1="46" y1="572" x2="66" y2="572" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3" />
+                    <text x="72" y="575" font-size="8.2" fill="#334155">주 동선·시야축</text>
+                    <line x1="46" y1="588" x2="66" y2="588" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3" />
+                    <text x="72" y="591" font-size="8.2" fill="#334155">드레스룸 접근</text>
+                    <line x1="46" y1="604" x2="66" y2="604" stroke="#0891b2" stroke-width="2" stroke-dasharray="4 3" />
+                    <text x="72" y="607" font-size="8.2" fill="#334155">욕실 진입</text>
+                  </g>
+
+                  <!-- DIMENSIONS LAYER -->
+                  <g id="layer-dims" style="pointer-events:none;">
+                    <line x1="178" y1="70" x2="355" y2="70" stroke="#475569" stroke-width="1.2" marker-start="url(#tickMark)" marker-end="url(#tickMark)" />
+                    <line x1="178" y1="64" x2="178" y2="86" stroke="#94a3b8" stroke-width="0.8" />
+                    <line x1="355" y1="64" x2="355" y2="86" stroke="#94a3b8" stroke-width="0.8" />
+                    <rect x="242" y="59" width="49" height="19" rx="4" fill="#FAF9F6" />
+                    <text x="266.5" y="72.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">3.4m</text>
+
+                    <line x1="126" y1="95" x2="126" y2="313" stroke="#475569" stroke-width="1.2" marker-start="url(#tickMark)" marker-end="url(#tickMark)" />
+                    <line x1="120" y1="95" x2="170" y2="95" stroke="#94a3b8" stroke-width="0.8" />
+                    <line x1="120" y1="313" x2="170" y2="313" stroke="#94a3b8" stroke-width="0.8" />
+                    <rect x="98" y="194" width="46" height="20" rx="4" fill="#FAF9F6" />
+                    <text x="121" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">4.2m</text>
+
+                    <line x1="126" y1="313" x2="126" y2="557" stroke="#475569" stroke-width="1.2" marker-start="url(#tickMark)" marker-end="url(#tickMark)" />
+                    <line x1="120" y1="557" x2="188" y2="557" stroke="#94a3b8" stroke-width="0.8" />
+                    <rect x="98" y="425" width="46" height="20" rx="4" fill="#FAF9F6" />
+                    <text x="121" y="439" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">4.7m</text>
+
+                    <line x1="126" y1="557" x2="126" y2="620" stroke="#475569" stroke-width="1.2" marker-start="url(#tickMark)" marker-end="url(#tickMark)" />
+                    <line x1="120" y1="620" x2="188" y2="620" stroke="#94a3b8" stroke-width="0.8" />
+                    <rect x="98" y="579" width="46" height="20" rx="4" fill="#FAF9F6" />
+                    <text x="121" y="593" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">1.2m</text>
+
+                    <line x1="432" y1="95" x2="432" y2="313" stroke="#475569" stroke-width="1.2" marker-start="url(#tickMark)" marker-end="url(#tickMark)" />
+                    <line x1="363" y1="95" x2="438" y2="95" stroke="#94a3b8" stroke-width="0.8" />
+                    <line x1="363" y1="313" x2="438" y2="313" stroke="#94a3b8" stroke-width="0.8" />
+                    <rect x="415" y="194" width="46" height="20" rx="4" fill="#FAF9F6" />
+                    <text x="438" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">4.2m</text>
+
+                    <line x1="432" y1="313" x2="432" y2="376" stroke="#475569" stroke-width="1.2" marker-start="url(#tickMark)" marker-end="url(#tickMark)" />
+                    <line x1="378" y1="376" x2="438" y2="376" stroke="#94a3b8" stroke-width="0.8" />
+                    <rect x="415" y="335" width="46" height="20" rx="4" fill="#FAF9F6" />
+                    <text x="438" y="349" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">1.2m</text>
+
+                    <line x1="432" y1="448" x2="432" y2="516" stroke="#475569" stroke-width="1.2" marker-start="url(#tickMark)" marker-end="url(#tickMark)" />
+                    <line x1="406" y1="448" x2="438" y2="448" stroke="#94a3b8" stroke-width="0.8" />
+                    <line x1="406" y1="516" x2="438" y2="516" stroke="#94a3b8" stroke-width="0.8" />
+                    <rect x="415" y="472" width="46" height="20" rx="4" fill="#FAF9F6" />
+                    <text x="438" y="486" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">1.3m</text>
+
+                    <line x1="432" y1="516" x2="432" y2="620" stroke="#475569" stroke-width="1.2" marker-start="url(#tickMark)" marker-end="url(#tickMark)" />
+                    <line x1="360" y1="620" x2="438" y2="620" stroke="#94a3b8" stroke-width="0.8" />
+                    <rect x="415" y="558" width="46" height="20" rx="4" fill="#FAF9F6" />
+                    <text x="438" y="572" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">2.0m</text>
+
+                    <line x1="68" y1="95" x2="68" y2="620" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3 2" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />
+                    <rect x="34" y="346" width="66" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.8" />
+                    <text x="67" y="361" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">총 10.1m</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="px-4 sm:px-5 py-3 border-t border-stone-100 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-stone-500">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#f7efe2] border border-stone-400"></span>강마루</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#e5e9ef] border border-stone-400"></span>욕실 타일</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#bae6fd] border border-sky-600"></span>창호</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#78716c]/60 border border-stone-800"></span>틴팅 중문</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-4 h-2 rounded-sm bg-amber-100 border border-amber-700"></span>오픈 선반(2-2-1)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>콘센트</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Confirmed Furniture Inventory Section -->
+    <section id="furniture-section" class="bg-white rounded-3xl border border-stone-200/80 shadow-sm p-5 sm:p-6 space-y-4 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Confirmed Spec</span>
+          <h2 class="text-lg sm:text-xl font-bold text-stone-900">확정 가구 · 가전 스펙 리스트</h2>
+        </div>
+        <p class="text-xs text-stone-500">기본 6안과 오픈 선반 분리형 6안 모두 아래 동일 가구 세트를 기준으로 구성했습니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200/70 p-4 space-y-1">
+          <div class="text-xs font-bold text-stone-900">🛏️ 슈퍼싱글(SS) 침대</div>
+          <div class="text-[11px] font-semibold text-blue-700">110 × 200 cm</div>
+          <p class="text-[11px] text-stone-500 leading-relaxed">라이트 오크 프레임 + 베이지 리넨 침구. 천장 커튼 없이 장스탠드로 분위기 분리.</p>
+        </div>
+        <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200/70 p-4 space-y-1">
+          <div class="text-xs font-bold text-stone-900">💻 코멧 사무용 책상 1200</div>
+          <div class="text-[11px] font-semibold text-amber-700">120 × 60 cm · 화이트</div>
+          <p class="text-[11px] text-stone-500 leading-relaxed">위아래 듀얼모니터 + 블랙 미니타워 PC(바닥 벽면 밀착, 바퀴 없음) + 책상 조명 제거.</p>
+        </div>
+        <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200/70 p-4 space-y-1">
+          <div class="text-xs font-bold text-stone-900">⬆️ 롱코 좌식 모션데스크</div>
+          <div class="text-[11px] font-semibold text-pink-700">120 × 60 cm · 높이 44~67cm</div>
+          <p class="text-[11px] text-stone-500 leading-relaxed">화이트 T자형 전동 프레임. 하부 다리 공간 개방으로 좌식·소파 식사 겸용.</p>
+        </div>
+        <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200/70 p-4 space-y-1">
+          <div class="text-xs font-bold text-stone-900">🛋️ 2인 소파 + 와이드 러그</div>
+          <div class="text-[11px] font-semibold text-emerald-700">소파 ~150×75 / 러그 160×220</div>
+          <p class="text-[11px] text-stone-500 leading-relaxed">4인 좌식 식사·모임을 고려한 넉넉한 베이지 직조 러그 + 이동식 스탠드 TV.</p>
+        </div>
+        <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200/70 p-4 space-y-1">
+          <div class="text-xs font-bold text-stone-900">🌬️ 보나크 EIM06YC 공기청정기</div>
+          <div class="text-[11px] font-semibold text-cyan-700">21.7 × 21.7 × 35 cm · 7.86평형</div>
+          <p class="text-[11px] text-stone-500 leading-relaxed">보유 중 · 360° 원통형 흡입. 침대–소파 사이 또는 침대 발치 여유 공간 배치.</p>
+        </div>
+        <div class="rounded-2xl bg-amber-50/60 border border-amber-200/80 p-4 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-stone-900">📚 2-2-1 계단형 오픈 선반</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-900 text-white">오픈 선반 탭</span>
+          </div>
+          <div class="text-[11px] font-semibold text-amber-800">약 120 × 80(42) × 30 cm · 오크 &amp; 화이트</div>
+          <p class="text-[11px] text-stone-600 leading-relaxed">벽 쪽 2칸–가운데 2칸–바깥쪽 1칸 계단형 실루엣. 상단 채광과 시야를 열어두면서 양면 수납·협탁 겸용.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Space Analytics & Insights -->
+    <section id="analytics-section" class="grid grid-cols-1 lg:grid-cols-12 gap-5 scroll-mt-20">
+      <div class="lg:col-span-5 bg-white rounded-3xl border border-stone-200/80 shadow-sm p-5 space-y-3">
+        <div>
+          <h2 class="text-sm font-bold text-stone-900">공간별 추정 면적 비중</h2>
+          <p class="text-[11px] text-stone-500">메인 방은 실측(14.28㎡), 나머지는 비율 기반 추정</p>
+        </div>
+        <div class="relative h-56">
+          <canvas id="areaChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3.5">
+        <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-4 space-y-1">
+          <div class="text-xs font-bold text-emerald-700">✅ 2-2-1 계단형 오픈 선반 포인트</div>
+          <p class="text-xs text-stone-600 leading-relaxed">높이 80cm에서 통로 쪽 42cm로 낮아지는 계단형 구조 덕분에 4.3평 메인 방에서도 개방감을 해치지 않으면서 침실·거실·서재 경계를 부드럽게 나눠 줍니다.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-4 space-y-1">
+          <div class="text-xs font-bold text-amber-700">⚠️ 실측 체크 포인트</div>
+          <p class="text-xs text-stone-600 leading-relaxed">코멧 1200 하부 철제 보강대 간섭(모니터암 클램프), 롱코 모션데스크 전원선(러그 밑 플랫 연장선), 오픈 선반 깊이(약 30cm)와 침대·소파 사이 여유 간격을 확인하세요.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-4 space-y-1">
+          <div class="text-xs font-bold text-blue-700">📦 이사·반입 동선</div>
+          <p class="text-xs text-stone-600 leading-relaxed">현관에서 메인 방까지 약 5.9m 직선 복도 구조입니다. 2인 소파·매트리스 및 오픈 선반 반입 시 엘리베이터와 중문 개구부 유효 폭을 미리 체크하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-[11px] text-stone-400 pt-2 pb-4 leading-relaxed">
+      위어뮤즈디광안 1 · 7층 3D 스캔 치수(3.4m, 4.2m, 1.2m, 4.7m, 1.3m, 2.0m) 기반<br class="sm:hidden" />
+      <span class="hidden sm:inline"> · </span>미표기 폭 치수는 추정치이므로 가구 구매 전 현장 실측을 권장합니다.
+    </footer>
+  </div>
+
+  <!-- Mobile Fixed Bottom Quick Switcher (dynamically bound to active tab's 6 layouts) -->
+  <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-stone-200 px-3 py-2 flex items-center justify-between gap-2">
+    <div id="mo-quick-strip" class="flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
+    <button id="mo-btn-gallery" class="px-3.5 h-9 rounded-xl text-xs font-semibold bg-stone-900 text-white shrink-0">
+      확대 ⤢
+    </button>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-stone-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-stone-200">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-stone-100 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="lightbox-title" class="text-sm sm:text-base font-bold text-stone-900 truncate">1 · 확정 기본형</h3>
+          <p id="lightbox-desc" class="text-[11px] sm:text-xs text-stone-500 mt-0.5 line-clamp-1"></p>
+        </div>
+        <button id="btn-close-lightbox" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-700 shrink-0">
+          닫기 ✕
+        </button>
+      </div>
+      <div id="lightbox-stage" class="bg-stone-100 p-2 sm:p-3 flex items-center justify-center select-none">
+        <img id="lightbox-img" src="" alt="확대 렌더링" class="max-h-[68vh] w-auto rounded-2xl object-contain" />
+      </div>
+      <div class="px-4 sm:px-5 py-3 border-t border-stone-100 flex items-center justify-between">
+        <button id="btn-prev-render" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-stone-700">← 이전</button>
+        <span id="lightbox-counter" class="text-xs font-bold text-stone-500">1 / 6</span>
+        <button id="btn-next-render" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-stone-700">다음 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ZONE_DATA = {
+      main: {
+        badge: '스캔 치수 확인',
+        badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+        title: '메인 방 (거실·침실)',
+        subtitle: '3.4m × 4.2m · 약 14.28㎡ (4.32평)',
+        icon: '🛏️',
+        desc: '창가 쪽 핵심 생활 공간입니다. 폭 3.4m, 깊이 4.2m로 확정 가구와 2-2-1 계단형 오픈 선반을 조합해 채광을 살리면서 침실·거실·서재를 분리할 수 있습니다.',
+        features: [
+          '전면 6분할 통창 + 상단 블라인드 (맞은편 건물 뷰)',
+          '천장형 시스템 에어컨 및 전열교환기 매립',
+          '좌/우 슬라이딩 중문으로 드레스룸·주방과 완전 분리',
+          '월패드·스위치(좌측), 분전반·통신함 및 완강기(우측)'
+        ],
+        tip: '2-2-1 계단형 선반은 높은 2칸 쪽을 벽·침대 머리에 두고 낮은 1칸 쪽을 방 중앙 통로로 향하게 두면 동선이 훨씬 넓어 보입니다.'
+      },
+      dress: {
+        badge: '깊이 실측 · 폭 추정',
+        badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+        title: '독립 드레스룸',
+        subtitle: '깊이 1.2m · 추정 폭 약 2.0m (약 2.4㎡)',
+        icon: '👔',
+        desc: '메인 방에서 현관 쪽을 볼 때 틴팅 유리 중문 안쪽에 위치한 수납 전용 공간입니다. 옷장이 메인 방을 차지하지 않아 생활 공간이 넓어집니다.',
+        features: [
+          '반투명 틴팅 슬라이딩 중문',
+          '시스템 행거, 상부 선반, 하부 서랍장 기본 구성',
+          '천장 매립형 다운라이트 조명'
+        ],
+        tip: '습기 방지를 위해 제습제를 두고, 계절 가전이나 캐리어 수납 공간으로 적극 활용하세요.'
+      },
+      kitchen: {
+        badge: '길이 실측 · 폭 추정',
+        badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+        title: '주방 · 복도',
+        subtitle: '길이 4.7m · 추정 면적 약 6.0㎡',
+        icon: '🍳',
+        desc: '현관에서 메인 방까지 일자로 이어지는 복도형 주방입니다. 현관 쪽에서 들어올 때 왼편에 싱크대와 빌트인 냉장고장이 배치되어 있습니다.',
+        features: [
+          '일자형 싱크대 및 상·하부장 수납',
+          '메인 방 중문 바로 앞 빌트인 냉장고장',
+          '메인 방과 투명 유리 슬라이딩 중문으로 구분'
+        ],
+        tip: '조리 시 중문을 닫으면 음식 냄새가 메인 방으로 넘어가는 것을 효과적으로 차단할 수 있습니다.'
+      },
+      bath: {
+        badge: '구간 실측 · 폭 추정',
+        badgeClass: 'bg-stone-100 text-stone-700 border-stone-200',
+        title: '욕실 (화장실 · 샤워 공간)',
+        subtitle: '1.3m + 2.0m 구간 · 추정 면적 약 4.6㎡',
+        icon: '🚿',
+        desc: '복도 오른편(드레스룸 뒤쪽)으로 꺾여 들어가는 L자형 구조로, 세면·변기 쪽과 안쪽 샤워 습식 구간이 나뉘어 있습니다.',
+        features: [
+          '복도 우측 전용 출입구',
+          '타일 마감 바닥 (습식 공간 포함)',
+          '1.3m 구간 + 2.0m 샤워 구간'
+        ],
+        tip: '현장 방문 시 문틀 마감, 배수구 경사, 환풍기 흡입력과 수압을 꼭 확인해 보세요.'
+      },
+      entry: {
+        badge: '깊이 실측 · 폭 추정',
+        badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+        title: '현관 출입구',
+        subtitle: '길이 1.2m · 추정 면적 약 1.5㎡',
+        icon: '🚪',
+        desc: '세대 출입구에서 복도형 주방으로 바로 연결되는 구간입니다. 현관과 메인 방 거리가 멀어 프라이버시와 소음 차단에 강점이 있습니다.',
+        features: [
+          '복도 끝단 직선 배치 현관문',
+          '측면 신발장/수납 공간(추정)',
+          '메인 방까지 약 5.9m 이격되어 복도 소음 감소'
+        ],
+        tip: '겨울철 외풍 차단을 위해 현관 하단 방풍 패드나 얇은 현관 매트를 두면 쾌적합니다.'
+      }
+    };
+
+    const CATEGORY_CONFIG = {
+      base: {
+        label: '기본형',
+        stripTitle: '기본 오픈형 배치안 선택 (1~6)',
+        order: ['opt1', 'opt2', 'opt3', 'opt4', 'opt5', 'opt6']
+      },
+      shelf: {
+        label: '오픈 선반형',
+        stripTitle: '2-2-1 계단형 오픈 선반 분리 배치안 선택 (1~6)',
+        order: ['shelf1', 'shelf2', 'shelf3', 'shelf4', 'shelf5', 'shelf6']
+      }
+    };
+
+    const RENDER_META = {
+      opt1: { title: '1 · 확정 기본형', short: '1 · 확정 기본형', img: './assets/render_1.jpg' },
+      opt2: { title: '2 · 좌우 반전형', short: '2 · 좌우 반전형', img: './assets/render_2.jpg' },
+      opt3: { title: '3 · 창가 오피스형', short: '3 · 창가 오피스형', img: './assets/render_3.jpg' },
+      opt4: { title: '4 · 창가 거실형', short: '4 · 창가 거실형', img: './assets/render_4.jpg' },
+      opt5: { title: '5 · 소파 파티션형', short: '5 · 소파 파티션형', img: './assets/render_5.jpg' },
+      opt6: { title: '6 · 좌상 침실·광장형', short: '6 · 좌상 침실·광장형', img: './assets/render_6.jpg' },
+
+      shelf1: { title: '1 · 침실–거실 정석 분리형', short: '1 · 침실–거실 분리', img: './assets/shelf_1.jpg' },
+      shelf2: { title: '2 · 좌우 반전 선반 분리형', short: '2 · 좌우 반전 분리', img: './assets/shelf_2.jpg' },
+      shelf3: { title: '3 · 침실–서재 창가 분리형', short: '3 · 침실–서재 분리', img: './assets/shelf_3.jpg' },
+      shelf4: { title: '4 · 좌상 침실 콘솔·TV 분리형', short: '4 · 침실 콘솔·TV', img: './assets/shelf_4.jpg' },
+      shelf5: { title: '5 · 소파 백월 콘솔 라운지형', short: '5 · 소파 백월 라운지', img: './assets/shelf_5.jpg' },
+      shelf6: { title: '6 · 서재 부스·창가 거실 분리형', short: '6 · 서재 부스 분리', img: './assets/shelf_6.jpg' }
+    };
+
+    const FURNITURE_PRESETS = {
+      /* ---------------- BASE 6 ---------------- */
+      opt1: {
+        note: '안1 확정 기본형 (우상 SS가로 · 좌측 코멧1200 · 우하 소파+롱코1200+와이드러그 · 좌하 TV)',
+        procon: '장점: 시청거리 2.2m+ & 중앙 개방감 최상, 4인 좌식 여유 · 단점: 책상이 복도 중문 측 벽면',
+        svg: `
+          <rect x="234" y="176" width="104" height="106" rx="8" fill="rgba(220,252,231,0.34)" stroke="#86efac" stroke-width="1" stroke-dasharray="3 2" />
+          <rect x="247" y="100" width="104" height="57" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+          <rect x="331" y="108" width="14" height="41" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="1" />
+          <text x="288" y="126" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e40af">SS 침대</text>
+          <text x="288" y="138" text-anchor="middle" font-size="7" fill="#3b82f6">110×200</text>
+          <circle cx="334" cy="168" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.3" />
+          <text x="319" y="170" text-anchor="end" font-size="5.6" font-weight="600" fill="#0e7490">공청기</text>
+          <circle cx="346" cy="164" r="3.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.9" />
+          <rect x="312" y="182" width="39" height="78" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+          <rect x="341" y="182" width="10" height="78" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+          <text x="327" y="221" text-anchor="middle" font-size="7.3" font-weight="700" fill="#166534" transform="rotate(-90 327 221)">2인 소파</text>
+          <rect x="267" y="190" width="31" height="62" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="1.4" />
+          <text x="282.5" y="221" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9d174d" transform="rotate(-90 282.5 221)">롱코 120×60</text>
+          <rect x="181" y="148" width="31" height="62" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
+          <rect x="184" y="167" width="4" height="24" rx="1" fill="#1e293b" />
+          <rect x="184" y="150" width="11" height="14" rx="1" fill="#1e293b" />
+          <circle cx="222" cy="179" r="8.5" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
+          <text x="200" y="179" text-anchor="middle" font-size="6.6" font-weight="700" fill="#92400e" transform="rotate(-90 200 179)">코멧 1200</text>
+          <circle cx="195" cy="248" r="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.2" />
+          <line x1="195" y1="237" x2="195" y2="259" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <text x="195" y="269" text-anchor="middle" font-size="6.2" font-weight="700" fill="#0f172a">이동식 TV</text>
+        `
+      },
+      opt2: {
+        note: '안2 좌우 반전형 (좌상 SS가로 · 우측 코멧1200 · 좌하 소파+롱코1200+와이드러그 · 우하 TV)',
+        procon: '장점: 주방 중문 열면 바로 소파·거실 연결, 책상이 조용한 우측 벽 · 단점: 우하 TV가 드레스룸 앞과 근접',
+        svg: `
+          <rect x="196" y="176" width="102" height="106" rx="8" fill="rgba(220,252,231,0.34)" stroke="#86efac" stroke-width="1" stroke-dasharray="3 2" />
+          <rect x="181" y="100" width="104" height="57" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+          <rect x="187" y="108" width="14" height="41" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="1" />
+          <text x="241" y="126" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e40af">SS 침대</text>
+          <text x="241" y="138" text-anchor="middle" font-size="7" fill="#3b82f6">110×200</text>
+          <circle cx="198" cy="168" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.3" />
+          <text x="208" y="170" text-anchor="start" font-size="5.6" font-weight="600" fill="#0e7490">공청기</text>
+          <circle cx="186" cy="164" r="3.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.9" />
+          <rect x="181" y="182" width="39" height="78" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+          <rect x="181" y="182" width="10" height="78" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+          <text x="204" y="221" text-anchor="middle" font-size="7.3" font-weight="700" fill="#166534" transform="rotate(-90 204 221)">2인 소파</text>
+          <rect x="234" y="190" width="31" height="62" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="1.4" />
+          <text x="249.5" y="221" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9d174d" transform="rotate(-90 249.5 221)">롱코 120×60</text>
+          <rect x="320" y="142" width="31" height="62" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
+          <rect x="344" y="161" width="4" height="24" rx="1" fill="#1e293b" />
+          <rect x="337" y="144" width="11" height="14" rx="1" fill="#1e293b" />
+          <circle cx="310" cy="173" r="8.5" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
+          <text x="333" y="173" text-anchor="middle" font-size="6.6" font-weight="700" fill="#92400e" transform="rotate(-90 333 173)">코멧 1200</text>
+          <circle cx="335" cy="242" r="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.2" />
+          <line x1="335" y1="231" x2="335" y2="253" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <text x="335" y="263" text-anchor="middle" font-size="6.2" font-weight="700" fill="#0f172a">이동식 TV</text>
+        `
+      },
+      opt3: {
+        note: '안3 창가 오피스형 (우상 SS세로 · 창가 정면 코멧1200 · 좌하 소파+롱코1200+와이드러그 · 우하 TV)',
+        procon: '장점: 자연광 정면 업무 환경 & 깊은 침실 코너 · 단점: 소파가 현관 중문 쪽에 가까이 위치',
+        svg: `
+          <rect x="195" y="174" width="102" height="104" rx="8" fill="rgba(220,252,231,0.34)" stroke="#86efac" stroke-width="1" stroke-dasharray="3 2" />
+          <rect x="294" y="100" width="57" height="104" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+          <rect x="302" y="106" width="41" height="15" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="1" />
+          <text x="322.5" y="158" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e40af">SS 침대</text>
+          <text x="322.5" y="170" text-anchor="middle" font-size="7" fill="#3b82f6">110×200</text>
+          <circle cx="337" cy="215" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.3" />
+          <text x="326" y="217" text-anchor="end" font-size="5.6" font-weight="600" fill="#0e7490">공청기</text>
+          <circle cx="286" cy="112" r="3.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.9" />
+          <rect x="191" y="102" width="62" height="31" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
+          <rect x="210" y="105" width="24" height="4" rx="1" fill="#1e293b" />
+          <rect x="193" y="105" width="12" height="14" rx="1" fill="#1e293b" />
+          <circle cx="222" cy="143" r="8.5" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
+          <text x="222" y="122" text-anchor="middle" font-size="6.8" font-weight="700" fill="#92400e">코멧 1200</text>
+          <rect x="181" y="180" width="39" height="78" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+          <rect x="181" y="180" width="10" height="78" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+          <text x="204" y="219" text-anchor="middle" font-size="7.3" font-weight="700" fill="#166534" transform="rotate(-90 204 219)">2인 소파</text>
+          <rect x="234" y="188" width="31" height="62" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="1.4" />
+          <text x="249.5" y="219" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9d174d" transform="rotate(-90 249.5 219)">롱코 120×60</text>
+          <circle cx="334" cy="244" r="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.2" />
+          <line x1="334" y1="233" x2="334" y2="255" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <text x="334" y="265" text-anchor="middle" font-size="6.2" font-weight="700" fill="#0f172a">이동식 TV</text>
+        `
+      },
+      opt4: {
+        note: '안4 창가 거실형 (우상 SS세로 · 창가 소파+롱코1200+러그 · 좌하 집중 코멧1200 · 중앙 하단 TV)',
+        procon: '장점: 햇살 받는 거실·좌식 파티 무드 최강 · 단점: 소파-TV 시청거리가 다소 짧은 편(1.7m)',
+        svg: `
+          <rect x="184" y="114" width="100" height="90" rx="8" fill="rgba(220,252,231,0.34)" stroke="#86efac" stroke-width="1" stroke-dasharray="3 2" />
+          <rect x="294" y="100" width="57" height="104" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+          <rect x="302" y="106" width="41" height="15" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="1" />
+          <text x="322.5" y="158" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e40af">SS 침대</text>
+          <text x="322.5" y="170" text-anchor="middle" font-size="7" fill="#3b82f6">110×200</text>
+          <circle cx="337" cy="216" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.3" />
+          <text x="326" y="218" text-anchor="end" font-size="5.6" font-weight="600" fill="#0e7490">공청기</text>
+          <circle cx="288" cy="112" r="3.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.9" />
+          <rect x="190" y="103" width="78" height="38" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+          <rect x="190" y="103" width="78" height="10" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+          <text x="229" y="128" text-anchor="middle" font-size="7.3" font-weight="700" fill="#166534">2인 소파</text>
+          <rect x="198" y="152" width="62" height="31" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="1.4" />
+          <text x="229" y="170" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9d174d">롱코 120×60</text>
+          <circle cx="268" cy="222" r="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.2" />
+          <line x1="258" y1="217" x2="278" y2="227" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <text x="268" y="241" text-anchor="middle" font-size="6.2" font-weight="700" fill="#0f172a">이동식 TV</text>
+          <rect x="181" y="218" width="31" height="62" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
+          <rect x="184" y="237" width="4" height="24" rx="1" fill="#1e293b" />
+          <rect x="184" y="220" width="11" height="14" rx="1" fill="#1e293b" />
+          <circle cx="222" cy="249" r="8.5" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
+          <text x="200" y="249" text-anchor="middle" font-size="6.6" font-weight="700" fill="#92400e" transform="rotate(-90 200 249)">코멧 1200</text>
+        `
+      },
+      opt5: {
+        note: '안5 소파 파티션형 (우상 SS가로 · 침대 앞 소파 가로 · 롱코1200+러그 · 좌측 코멧1200 · 하단 TV)',
+        procon: '장점: 커튼 없이 소파 등받이로 침실 완전 분리 · 단점: 드레스룸 출입 시 이동식 TV 살짝 밀어야 함',
+        svg: `
+          <rect x="246" y="190" width="102" height="84" rx="8" fill="rgba(220,252,231,0.34)" stroke="#86efac" stroke-width="1" stroke-dasharray="3 2" />
+          <rect x="247" y="100" width="104" height="57" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+          <rect x="331" y="108" width="14" height="41" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="1" />
+          <text x="288" y="126" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e40af">SS 침대</text>
+          <text x="288" y="138" text-anchor="middle" font-size="7" fill="#3b82f6">110×200</text>
+          <rect x="262" y="164" width="78" height="38" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+          <rect x="262" y="164" width="78" height="10" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+          <text x="301" y="189" text-anchor="middle" font-size="7.3" font-weight="700" fill="#166534">2인 소파 (분리)</text>
+          <circle cx="249" cy="176" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.3" />
+          <circle cx="347" cy="170" r="3.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.9" />
+          <rect x="270" y="213" width="62" height="31" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="1.4" />
+          <text x="301" y="231" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9d174d">롱코 120×60</text>
+          <circle cx="301" cy="276" r="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.2" />
+          <line x1="290" y1="276" x2="312" y2="276" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <text x="301" y="295" text-anchor="middle" font-size="6" font-weight="700" fill="#0f172a">이동식 TV</text>
+          <rect x="181" y="152" width="31" height="62" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
+          <rect x="184" y="171" width="4" height="24" rx="1" fill="#1e293b" />
+          <rect x="184" y="154" width="11" height="14" rx="1" fill="#1e293b" />
+          <circle cx="222" cy="183" r="8.5" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
+          <text x="200" y="183" text-anchor="middle" font-size="6.6" font-weight="700" fill="#92400e" transform="rotate(-90 200 183)">코멧 1200</text>
+        `
+      },
+      opt6: {
+        note: '안6 좌상 침실·광장형 (좌상 SS세로 · 우상 창가 코멧1200 · 우하 소파+롱코1200+와이드러그 · 좌하 TV)',
+        procon: '장점: 드레스룸·거실·업무 채광·시청거리(2.2m) 4박자 모두 확보 · 단점: 침대가 주방 중문 직선 시야 끝단',
+        svg: `
+          <rect x="234" y="176" width="104" height="106" rx="8" fill="rgba(220,252,231,0.34)" stroke="#86efac" stroke-width="1" stroke-dasharray="3 2" />
+          <rect x="181" y="100" width="57" height="104" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+          <rect x="189" y="106" width="41" height="15" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="1" />
+          <text x="209.5" y="158" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e40af">SS 침대</text>
+          <text x="209.5" y="170" text-anchor="middle" font-size="7" fill="#3b82f6">110×200</text>
+          <circle cx="192" cy="215" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.3" />
+          <text x="202" y="217" text-anchor="start" font-size="5.6" font-weight="600" fill="#0e7490">공청기</text>
+          <circle cx="245" cy="112" r="3.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.9" />
+          <rect x="284" y="102" width="62" height="31" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
+          <rect x="303" y="105" width="24" height="4" rx="1" fill="#1e293b" />
+          <rect x="332" y="105" width="12" height="14" rx="1" fill="#1e293b" />
+          <circle cx="315" cy="143" r="8.5" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
+          <text x="315" y="122" text-anchor="middle" font-size="6.8" font-weight="700" fill="#92400e">코멧 1200</text>
+          <rect x="312" y="182" width="39" height="78" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+          <rect x="341" y="182" width="10" height="78" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+          <text x="327" y="221" text-anchor="middle" font-size="7.3" font-weight="700" fill="#166534" transform="rotate(-90 327 221)">2인 소파</text>
+          <rect x="267" y="190" width="31" height="62" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="1.4" />
+          <text x="282.5" y="221" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9d174d" transform="rotate(-90 282.5 221)">롱코 120×60</text>
+          <circle cx="195" cy="248" r="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.2" />
+          <line x1="195" y1="237" x2="195" y2="259" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <text x="195" y="269" text-anchor="middle" font-size="6.2" font-weight="700" fill="#0f172a">이동식 TV</text>
+        `
+      },
+
+      /* ---------------- SHELF 6 (2-2-1 STEPPED OPEN SHELF) ---------------- */
+      shelf1: {
+        note: '선반 1안 침실–거실 정석 분리형 (우측 벽 침대·소파 사이 2-2-1 계단형 오픈 선반 배치)',
+        procon: '장점: 침대 머리쪽 프라이버시 + 양면 수납 확보, 바깥쪽 1칸 단차로 개방감 최상 · 단점: 침대–소파 간격 약 35cm 추가 필요',
+        svg: `
+          <rect x="234" y="184" width="104" height="102" rx="8" fill="rgba(220,252,231,0.34)" stroke="#86efac" stroke-width="1" stroke-dasharray="3 2" />
+          <rect x="247" y="100" width="104" height="57" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+          <rect x="331" y="108" width="14" height="41" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="1" />
+          <text x="288" y="126" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e40af">SS 침대</text>
+          <text x="288" y="138" text-anchor="middle" font-size="7" fill="#3b82f6">110×200</text>
+          <g>
+            <rect x="289" y="162" width="62" height="14" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3" />
+            <rect x="289" y="162" width="20.5" height="14" rx="2" fill="#fffbeb" stroke="#b45309" stroke-width="1" />
+            <line x1="309.5" y1="162" x2="309.5" y2="176" stroke="#b45309" stroke-width="1" />
+            <line x1="330.5" y1="162" x2="330.5" y2="176" stroke="#b45309" stroke-width="1" />
+            <text x="299" y="171.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">1</text>
+            <text x="320" y="171.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">2</text>
+            <text x="340.5" y="171.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">2</text>
+          </g>
+          <circle cx="277" cy="172" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.3" />
+          <circle cx="347" cy="158" r="3.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.9" />
+          <rect x="312" y="186" width="39" height="78" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+          <rect x="341" y="186" width="10" height="78" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+          <text x="327" y="225" text-anchor="middle" font-size="7.3" font-weight="700" fill="#166534" transform="rotate(-90 327 225)">2인 소파</text>
+          <rect x="267" y="194" width="31" height="62" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="1.4" />
+          <text x="282.5" y="225" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9d174d" transform="rotate(-90 282.5 225)">롱코 120×60</text>
+          <rect x="181" y="148" width="31" height="62" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
+          <rect x="184" y="167" width="4" height="24" rx="1" fill="#1e293b" />
+          <rect x="184" y="150" width="11" height="14" rx="1" fill="#1e293b" />
+          <circle cx="222" cy="179" r="8.5" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
+          <text x="200" y="179" text-anchor="middle" font-size="6.6" font-weight="700" fill="#92400e" transform="rotate(-90 200 179)">코멧 1200</text>
+          <circle cx="195" cy="250" r="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.2" />
+          <line x1="195" y1="239" x2="195" y2="261" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <text x="195" y="271" text-anchor="middle" font-size="6.2" font-weight="700" fill="#0f172a">이동식 TV</text>
+        `
+      },
+      shelf2: {
+        note: '선반 2안 좌우 반전 선반 분리형 (좌측 벽 침대·소파 사이 2-2-1 계단형 오픈 선반 · 우측 코멧1200)',
+        procon: '장점: 주방 중문 열면 바로 소파·거실이 보이고 책상이 조용한 우측 벽에 배치 · 단점: 우하 TV가 드레스룸 앞과 근접',
+        svg: `
+          <rect x="196" y="184" width="102" height="102" rx="8" fill="rgba(220,252,231,0.34)" stroke="#86efac" stroke-width="1" stroke-dasharray="3 2" />
+          <rect x="181" y="100" width="104" height="57" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+          <rect x="187" y="108" width="14" height="41" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="1" />
+          <text x="241" y="126" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e40af">SS 침대</text>
+          <text x="241" y="138" text-anchor="middle" font-size="7" fill="#3b82f6">110×200</text>
+          <g>
+            <rect x="181" y="162" width="62" height="14" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3" />
+            <rect x="222.5" y="162" width="20.5" height="14" rx="2" fill="#fffbeb" stroke="#b45309" stroke-width="1" />
+            <line x1="201.5" y1="162" x2="201.5" y2="176" stroke="#b45309" stroke-width="1" />
+            <line x1="222.5" y1="162" x2="222.5" y2="176" stroke="#b45309" stroke-width="1" />
+            <text x="191.5" y="171.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">2</text>
+            <text x="212" y="171.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">2</text>
+            <text x="233" y="171.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">1</text>
+          </g>
+          <circle cx="255" cy="172" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.3" />
+          <circle cx="186" cy="158" r="3.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.9" />
+          <rect x="181" y="186" width="39" height="78" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+          <rect x="181" y="186" width="10" height="78" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+          <text x="204" y="225" text-anchor="middle" font-size="7.3" font-weight="700" fill="#166534" transform="rotate(-90 204 225)">2인 소파</text>
+          <rect x="234" y="194" width="31" height="62" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="1.4" />
+          <text x="249.5" y="225" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9d174d" transform="rotate(-90 249.5 225)">롱코 120×60</text>
+          <rect x="320" y="142" width="31" height="62" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
+          <rect x="344" y="161" width="4" height="24" rx="1" fill="#1e293b" />
+          <rect x="337" y="144" width="11" height="14" rx="1" fill="#1e293b" />
+          <circle cx="310" cy="173" r="8.5" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
+          <text x="333" y="173" text-anchor="middle" font-size="6.6" font-weight="700" fill="#92400e" transform="rotate(-90 333 173)">코멧 1200</text>
+          <circle cx="335" cy="244" r="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.2" />
+          <line x1="335" y1="233" x2="335" y2="255" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <text x="335" y="265" text-anchor="middle" font-size="6.2" font-weight="700" fill="#0f172a">이동식 TV</text>
+        `
+      },
+      shelf3: {
+        note: '선반 3안 침실–서재 창가 분리형 (우상 SS침대와 좌상 코멧1200 사이 창가 수직 오픈 선반 배치)',
+        procon: '장점: 자연광 받으며 업무하면서 선반으로 침대 발치·업무 공간 구분 + 책·소품 수납 편리 · 단점: 침대 앞 거실 시야는 오픈',
+        svg: `
+          <rect x="195" y="182" width="102" height="100" rx="8" fill="rgba(220,252,231,0.34)" stroke="#86efac" stroke-width="1" stroke-dasharray="3 2" />
+          <rect x="247" y="100" width="104" height="57" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+          <rect x="331" y="108" width="14" height="41" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="1" />
+          <text x="288" y="126" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e40af">SS 침대</text>
+          <text x="288" y="138" text-anchor="middle" font-size="7" fill="#3b82f6">110×200</text>
+          <circle cx="336" cy="170" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.3" />
+          <circle cx="347" cy="166" r="3.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.9" />
+          <g>
+            <rect x="229" y="102" width="14" height="58" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3" />
+            <rect x="229" y="140" width="14" height="20" rx="2" fill="#fffbeb" stroke="#b45309" stroke-width="1" />
+            <line x1="229" y1="121" x2="243" y2="121" stroke="#b45309" stroke-width="1" />
+            <line x1="229" y1="140" x2="243" y2="140" stroke="#b45309" stroke-width="1" />
+            <text x="236" y="114" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">2</text>
+            <text x="236" y="133" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">2</text>
+            <text x="236" y="152" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">1</text>
+          </g>
+          <rect x="181" y="110" width="31" height="62" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
+          <rect x="184" y="129" width="4" height="24" rx="1" fill="#1e293b" />
+          <rect x="184" y="112" width="11" height="14" rx="1" fill="#1e293b" />
+          <circle cx="220" cy="141" r="8" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
+          <text x="200" y="141" text-anchor="middle" font-size="6.4" font-weight="700" fill="#92400e" transform="rotate(-90 200 141)">코멧 1200</text>
+          <rect x="181" y="186" width="39" height="78" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+          <rect x="181" y="186" width="10" height="78" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+          <text x="204" y="225" text-anchor="middle" font-size="7.3" font-weight="700" fill="#166534" transform="rotate(-90 204 225)">2인 소파</text>
+          <rect x="234" y="194" width="31" height="62" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="1.4" />
+          <text x="249.5" y="225" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9d174d" transform="rotate(-90 249.5 225)">롱코 120×60</text>
+          <circle cx="334" cy="248" r="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.2" />
+          <line x1="334" y1="237" x2="334" y2="259" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <text x="334" y="269" text-anchor="middle" font-size="6.2" font-weight="700" fill="#0f172a">이동식 TV</text>
+        `
+      },
+      shelf4: {
+        note: '선반 4안 좌상 침실 콘솔·TV 분리형 (좌상 SS침대 앞 오픈 선반 + 앞쪽 이동식 TV · 우상 코멧1200 · 우하 거실)',
+        procon: '장점: 침대와 TV·거실 동선을 깔끔하게 구획하고 선반을 침대 협탁 겸 장식장으로 활용 · 단점: 침대 출입이 발치 쪽으로 이동',
+        svg: `
+          <rect x="234" y="184" width="104" height="102" rx="8" fill="rgba(220,252,231,0.34)" stroke="#86efac" stroke-width="1" stroke-dasharray="3 2" />
+          <rect x="181" y="100" width="104" height="57" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+          <rect x="187" y="108" width="14" height="41" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="1" />
+          <text x="241" y="126" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e40af">SS 침대</text>
+          <text x="241" y="138" text-anchor="middle" font-size="7" fill="#3b82f6">110×200</text>
+          <circle cx="186" cy="166" r="3.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.9" />
+          <g>
+            <rect x="192" y="162" width="62" height="14" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3" />
+            <rect x="233.5" y="162" width="20.5" height="14" rx="2" fill="#fffbeb" stroke="#b45309" stroke-width="1" />
+            <line x1="212.5" y1="162" x2="212.5" y2="176" stroke="#b45309" stroke-width="1" />
+            <line x1="233.5" y1="162" x2="233.5" y2="176" stroke="#b45309" stroke-width="1" />
+            <text x="202.5" y="171.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">2</text>
+            <text x="223" y="171.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">2</text>
+            <text x="244" y="171.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">1</text>
+          </g>
+          <circle cx="192" cy="190" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.3" />
+          <circle cx="196" cy="248" r="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.2" />
+          <line x1="196" y1="237" x2="196" y2="259" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <text x="196" y="269" text-anchor="middle" font-size="6.2" font-weight="700" fill="#0f172a">이동식 TV</text>
+          <rect x="320" y="110" width="31" height="62" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
+          <rect x="344" y="129" width="4" height="24" rx="1" fill="#1e293b" />
+          <rect x="337" y="112" width="11" height="14" rx="1" fill="#1e293b" />
+          <circle cx="310" cy="141" r="8.5" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
+          <text x="333" y="141" text-anchor="middle" font-size="6.6" font-weight="700" fill="#92400e" transform="rotate(-90 333 141)">코멧 1200</text>
+          <rect x="312" y="186" width="39" height="78" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+          <rect x="341" y="186" width="10" height="78" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+          <text x="327" y="225" text-anchor="middle" font-size="7.3" font-weight="700" fill="#166534" transform="rotate(-90 327 225)">2인 소파</text>
+          <rect x="267" y="194" width="31" height="62" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="1.4" />
+          <text x="282.5" y="225" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9d174d" transform="rotate(-90 282.5 225)">롱코 120×60</text>
+        `
+      },
+      shelf5: {
+        note: '선반 5안 소파 백월 콘솔 라운지형 (우상 SS가로 앞 2-2-1 오픈 선반 + 등받이 밀착 소파 · 좌측 코멧1200)',
+        procon: '장점: 소파 뒤 콘솔 선반이 호텔 라운지 분위기 연출 + 상단 채광 100% 유지 · 단점: 이동식 TV를 사선·전면으로 옮겨 시청',
+        svg: `
+          <rect x="246" y="196" width="102" height="82" rx="8" fill="rgba(220,252,231,0.34)" stroke="#86efac" stroke-width="1" stroke-dasharray="3 2" />
+          <rect x="247" y="100" width="104" height="57" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+          <rect x="331" y="108" width="14" height="41" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="1" />
+          <text x="288" y="126" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e40af">SS 침대</text>
+          <text x="288" y="138" text-anchor="middle" font-size="7" fill="#3b82f6">110×200</text>
+          <g>
+            <rect x="274" y="160" width="62" height="13" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3" />
+            <rect x="274" y="160" width="20.5" height="13" rx="2" fill="#fffbeb" stroke="#b45309" stroke-width="1" />
+            <line x1="294.5" y1="160" x2="294.5" y2="173" stroke="#b45309" stroke-width="1" />
+            <line x1="315.5" y1="160" x2="315.5" y2="173" stroke="#b45309" stroke-width="1" />
+            <text x="284" y="169" text-anchor="middle" font-size="5.3" font-weight="700" fill="#92400e">1</text>
+            <text x="305" y="169" text-anchor="middle" font-size="5.3" font-weight="700" fill="#92400e">2</text>
+            <text x="325.5" y="169" text-anchor="middle" font-size="5.3" font-weight="700" fill="#92400e">2</text>
+          </g>
+          <rect x="262" y="176" width="78" height="38" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+          <rect x="262" y="176" width="78" height="10" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+          <text x="301" y="201" text-anchor="middle" font-size="7.1" font-weight="700" fill="#166534">2인 소파 (콘솔)</text>
+          <circle cx="249" cy="194" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.3" />
+          <circle cx="347" cy="166" r="3.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.9" />
+          <rect x="270" y="224" width="62" height="31" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="1.4" />
+          <text x="301" y="242" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9d174d">롱코 120×60</text>
+          <circle cx="195" cy="250" r="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.2" />
+          <line x1="195" y1="239" x2="195" y2="261" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <text x="195" y="271" text-anchor="middle" font-size="6.2" font-weight="700" fill="#0f172a">이동식 TV</text>
+          <rect x="181" y="148" width="31" height="62" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
+          <rect x="184" y="167" width="4" height="24" rx="1" fill="#1e293b" />
+          <rect x="184" y="150" width="11" height="14" rx="1" fill="#1e293b" />
+          <circle cx="222" cy="179" r="8.5" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
+          <text x="200" y="179" text-anchor="middle" font-size="6.6" font-weight="700" fill="#92400e" transform="rotate(-90 200 179)">코멧 1200</text>
+        `
+      },
+      shelf6: {
+        note: '선반 6안 서재 부스·창가 거실 분리형 (창가 거실+우상 SS침대 · 좌하 코멧1200 앞 2-2-1 오픈 선반)',
+        procon: '장점: 햇살 거실과 PC·듀얼모니터 작업 존을 낮은 선반으로 부드럽게 분리, 수납력 우수 · 단점: 중문 진입 시 책상 의자 뒤 통과',
+        svg: `
+          <rect x="184" y="114" width="100" height="82" rx="8" fill="rgba(220,252,231,0.34)" stroke="#86efac" stroke-width="1" stroke-dasharray="3 2" />
+          <rect x="294" y="100" width="57" height="104" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+          <rect x="302" y="106" width="41" height="15" rx="3" fill="#ffffff" stroke="#60a5fa" stroke-width="1" />
+          <text x="322.5" y="158" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e40af">SS 침대</text>
+          <text x="322.5" y="170" text-anchor="middle" font-size="7" fill="#3b82f6">110×200</text>
+          <circle cx="332" cy="218" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.3" />
+          <circle cx="346" cy="224" r="3.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.9" />
+          <rect x="190" y="103" width="78" height="38" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" />
+          <rect x="190" y="103" width="78" height="10" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="0.9" />
+          <text x="229" y="128" text-anchor="middle" font-size="7.3" font-weight="700" fill="#166534">2인 소파</text>
+          <rect x="198" y="152" width="62" height="31" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="1.4" />
+          <text x="229" y="170" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9d174d">롱코 120×60</text>
+          <g>
+            <rect x="181" y="198" width="62" height="14" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3" />
+            <rect x="222.5" y="198" width="20.5" height="14" rx="2" fill="#fffbeb" stroke="#b45309" stroke-width="1" />
+            <line x1="201.5" y1="198" x2="201.5" y2="212" stroke="#b45309" stroke-width="1" />
+            <line x1="222.5" y1="198" x2="222.5" y2="212" stroke="#b45309" stroke-width="1" />
+            <text x="191.5" y="207.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">2</text>
+            <text x="212" y="207.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">2</text>
+            <text x="233" y="207.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#92400e">1</text>
+          </g>
+          <circle cx="272" cy="194" r="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.2" />
+          <line x1="262" y1="189" x2="282" y2="199" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <text x="272" y="213" text-anchor="middle" font-size="6.2" font-weight="700" fill="#0f172a">이동식 TV</text>
+          <rect x="181" y="220" width="31" height="62" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
+          <rect x="184" y="239" width="4" height="24" rx="1" fill="#1e293b" />
+          <rect x="184" y="222" width="11" height="14" rx="1" fill="#1e293b" />
+          <circle cx="222" cy="251" r="8.5" fill="#fffbeb" stroke="#d97706" stroke-width="1" />
+          <text x="200" y="251" text-anchor="middle" font-size="6.6" font-weight="700" fill="#92400e" transform="rotate(-90 200 251)">코멧 1200</text>
+        `
+      },
+
+      empty: {
+        note: '가구 없음 (기본 3D 스캔 구조)',
+        procon: '각 공간을 클릭하여 실측 치수와 설비 정보를 확인하세요.',
+        svg: ''
+      }
+    };
+
+    let currentCategory = 'base';
+    const lastPresetByCategory = { base: 'opt1', shelf: 'shelf1' };
+    let currentPreset = 'opt1';
+    let selectedZone = 'main';
+    let rotated = false;
+
+    function getActiveOrder() {
+      return CATEGORY_CONFIG[currentCategory].order;
+    }
+
+    function selectZone(zoneKey) {
+      if (!ZONE_DATA[zoneKey]) return;
+      selectedZone = zoneKey;
+
+      document.querySelectorAll('.zone-shape').forEach(el => el.classList.remove('zone-active'));
+      const shape = document.getElementById('shape-' + zoneKey);
+      if (shape) shape.classList.add('zone-active');
+
+      document.querySelectorAll('.zone-pill').forEach(btn => {
+        btn.dataset.active = btn.dataset.zone === zoneKey ? 'true' : 'false';
+      });
+
+      const d = ZONE_DATA[zoneKey];
+      const badge = document.getElementById('detail-badge');
+      badge.textContent = d.badge;
+      badge.className = 'inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold border ' + d.badgeClass;
+      document.getElementById('detail-title').textContent = d.title;
+      document.getElementById('detail-subtitle').textContent = d.subtitle;
+      document.getElementById('detail-icon').textContent = d.icon;
+      document.getElementById('detail-desc').textContent = d.desc;
+      document.getElementById('detail-tip').textContent = d.tip;
+
+      const ul = document.getElementById('detail-features');
+      ul.innerHTML = d.features
+        .map(f => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span><span>${f}</span></li>`)
+        .join('');
+    }
+
+    function renderCategoryControls() {
+      const cfg = CATEGORY_CONFIG[currentCategory];
+      const order = cfg.order;
+
+      document.getElementById('preset-strip-title').textContent = cfg.stripTitle;
+      const catBadge = document.getElementById('render-cat-badge');
+      catBadge.textContent = cfg.label;
+      catBadge.className = currentCategory === 'shelf'
+        ? 'px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100 text-amber-800'
+        : 'px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-stone-100 text-stone-600';
+
+      // Preset button strip
+      const strip = document.getElementById('preset-btn-strip');
+      strip.innerHTML = order.map(key => {
+        const meta = RENDER_META[key];
+        return `<button class="preset-btn snap-start shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50" data-preset="${key}" data-active="false">${meta.short}</button>`;
+      }).join('') + `<button class="preset-btn snap-start shrink-0 px-3 py-2 rounded-xl text-xs font-medium border border-stone-200 bg-stone-50 text-stone-500 hover:bg-stone-100" data-preset="empty" data-active="false">비움</button>`;
+
+      // 6-thumbnail switcher
+      const thumbs = document.getElementById('render-thumbs');
+      thumbs.innerHTML = order.map((key, idx) => {
+        const meta = RENDER_META[key];
+        return `
+          <button class="thumb-btn rounded-xl overflow-hidden border-2 border-transparent hover:border-stone-300 focus:outline-none relative" data-preset="${key}" title="${meta.title}">
+            <img src="${meta.img}" alt="${idx + 1}번" class="w-full h-12 sm:h-14 object-cover" />
+            <span class="absolute bottom-0 inset-x-0 bg-stone-900/70 text-white text-[10px] font-semibold text-center py-0.5">${idx + 1}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Mobile bottom quick switcher
+      const moStrip = document.getElementById('mo-quick-strip');
+      moStrip.innerHTML = order.map((key, idx) => {
+        return `<button class="mo-quick-btn w-9 h-9 rounded-xl text-xs font-bold border border-stone-200 bg-white text-stone-700 shrink-0" data-preset="${key}">${idx + 1}</button>`;
+      }).join('');
+
+      // Re-bind dynamic buttons
+      document.querySelectorAll('.preset-btn, .thumb-btn, .mo-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyFurniturePreset(btn.dataset.preset));
+      });
+    }
+
+    function switchCategory(catKey) {
+      if (!CATEGORY_CONFIG[catKey]) return;
+      currentCategory = catKey;
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        btn.dataset.active = btn.dataset.cat === catKey ? 'true' : 'false';
+      });
+      renderCategoryControls();
+      const targetPreset = lastPresetByCategory[catKey] || CATEGORY_CONFIG[catKey].order[0];
+      applyFurniturePreset(targetPreset);
+    }
+
+    function updateRenderView(presetKey) {
+      const meta = RENDER_META[presetKey];
+      const imgEl = document.getElementById('render-main-img');
+      const emptyEl = document.getElementById('render-empty-state');
+      const subEl = document.getElementById('render-subtitle');
+      const openBtn = document.getElementById('btn-open-lightbox');
+
+      if (meta) {
+        imgEl.style.opacity = '0.6';
+        imgEl.src = meta.img;
+        requestAnimationFrame(() => { imgEl.style.opacity = '1'; });
+        imgEl.classList.remove('hidden');
+        emptyEl.classList.add('hidden');
+        subEl.textContent = meta.title;
+        openBtn.disabled = false;
+        openBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+      } else {
+        imgEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        subEl.textContent = '배치안 미선택';
+        openBtn.disabled = true;
+        openBtn.classList.add('opacity-40', 'cursor-not-allowed');
+      }
+
+      document.querySelectorAll('.thumb-btn').forEach(btn => {
+        const active = btn.dataset.preset === presetKey;
+        btn.classList.toggle('border-stone-900', active);
+        btn.classList.toggle('border-transparent', !active);
+      });
+
+      document.querySelectorAll('.mo-quick-btn').forEach(btn => {
+        const active = btn.dataset.preset === presetKey;
+        btn.classList.toggle('bg-[#1C1E21]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-stone-700', !active);
+      });
+    }
+
+    function stepPreset(delta) {
+      const order = getActiveOrder();
+      const idx = Math.max(0, order.indexOf(currentPreset));
+      const next = order[(idx + delta + order.length) % order.length];
+      applyFurniturePreset(next);
+      return next;
+    }
+
+    function openLightbox(presetKey) {
+      const order = getActiveOrder();
+      const key = RENDER_META[presetKey] && order.includes(presetKey) ? presetKey : order[0];
+      currentPreset = key;
+      const meta = RENDER_META[key];
+      const preset = FURNITURE_PRESETS[key];
+      const idx = order.indexOf(key);
+      document.getElementById('lightbox-img').src = meta.img;
+      document.getElementById('lightbox-title').textContent = `[${CATEGORY_CONFIG[currentCategory].label}] ${meta.title}`;
+      document.getElementById('lightbox-desc').textContent = preset ? preset.procon : '';
+      document.getElementById('lightbox-counter').textContent = `${idx + 1} / ${order.length}`;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    function applyFurniturePreset(presetKey) {
+      currentPreset = presetKey;
+      if (presetKey !== 'empty') {
+        lastPresetByCategory[currentCategory] = presetKey;
+      }
+      const preset = FURNITURE_PRESETS[presetKey] || FURNITURE_PRESETS.empty;
+      document.getElementById('layer-furniture').innerHTML = preset.svg;
+      document.getElementById('preset-note').textContent = preset.note;
+      const pc = document.getElementById('preset-procon');
+      if (pc) pc.textContent = preset.procon ? '— ' + preset.procon : '';
+      document.querySelectorAll('.zone-label').forEach(el => {
+        el.style.opacity = presetKey === 'empty' ? '1' : '0';
+      });
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.dataset.active = btn.dataset.preset === presetKey ? 'true' : 'false';
+      });
+      updateRenderView(presetKey);
+    }
+
+    function setMobileTab(tab) {
+      const isRender = tab === 'render';
+      const pRender = document.getElementById('panel-render');
+      const pPlan = document.getElementById('panel-plan');
+      document.getElementById('mo-tab-render').dataset.active = isRender ? 'true' : 'false';
+      document.getElementById('mo-tab-plan').dataset.active = isRender ? 'false' : 'true';
+      if (isRender) {
+        pRender.classList.remove('hidden');
+        pPlan.classList.add('hidden');
+        pPlan.classList.add('lg:block');
+      } else {
+        pPlan.classList.remove('hidden');
+        pRender.classList.add('hidden');
+        pRender.classList.add('lg:block');
+      }
+    }
+
+    function toggleLayer(btnId, layerId) {
+      const btn = document.getElementById(btnId);
+      const layer = document.getElementById(layerId);
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.active !== 'true';
+        btn.dataset.active = next ? 'true' : 'false';
+        layer.style.display = next ? '' : 'none';
+      });
+    }
+
+    function bindSwipe(el, onLeft, onRight) {
+      let startX = 0;
+      el.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) startX = e.touches[0].clientX;
+      }, { passive: true });
+      el.addEventListener('touchend', (e) => {
+        if (!startX || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        startX = 0;
+        if (Math.abs(dx) > 45) {
+          if (dx < 0) onLeft();
+          else onRight();
+        }
+      }, { passive: true });
+    }
+
+    function initChart() {
+      const ctx = document.getElementById('areaChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['메인 방 (실측)', '주방·복도 (추정)', '욕실 (추정)', '드레스룸 (추정)', '현관 (추정)'],
+          datasets: [{
+            label: '면적 (㎡)',
+            data: [14.28, 6.0, 4.6, 2.4, 1.5],
+            backgroundColor: ['#1C1E21', '#78716c', '#0891b2', '#B5885A', '#a8a29e'],
+            borderRadius: 8,
+            maxBarThickness: 26
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (item) => {
+                  const v = item.raw;
+                  const py = (v / 3.3058).toFixed(1);
+                  return ` ${v}㎡ (약 ${py}평)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: '#f5f5f4' },
+              ticks: { font: { size: 10 }, callback: v => v + '㎡' }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchCategory(btn.dataset.cat));
+      });
+      document.querySelectorAll('.zone-group').forEach(g => {
+        g.addEventListener('click', () => selectZone(g.dataset.zone));
+      });
+      document.querySelectorAll('.zone-pill').forEach(btn => {
+        btn.addEventListener('click', () => selectZone(btn.dataset.zone));
+      });
+
+      document.getElementById('mo-tab-render').addEventListener('click', () => setMobileTab('render'));
+      document.getElementById('mo-tab-plan').addEventListener('click', () => setMobileTab('plan'));
+
+      toggleLayer('btn-dims', 'layer-dims');
+      toggleLayer('btn-fixtures', 'layer-fixtures');
+      toggleLayer('btn-flow', 'layer-flow');
+
+      const btnRotate = document.getElementById('btn-rotate');
+      const rotateGroup = document.getElementById('plan-rotatable');
+      const rotateLabel = document.getElementById('rotate-label');
+      btnRotate.addEventListener('click', () => {
+        rotated = !rotated;
+        btnRotate.dataset.active = rotated ? 'true' : 'false';
+        rotateGroup.style.transform = rotated ? 'rotate(180deg)' : 'rotate(0deg)';
+        rotateLabel.textContent = rotated ? '현관 ↑' : '창가 ↑';
+      });
+
+      document.getElementById('btn-card-prev').addEventListener('click', () => stepPreset(-1));
+      document.getElementById('btn-card-next').addEventListener('click', () => stepPreset(1));
+      document.getElementById('btn-open-lightbox').addEventListener('click', () => {
+        if (RENDER_META[currentPreset]) openLightbox(currentPreset);
+      });
+      document.getElementById('btn-hero-gallery').addEventListener('click', () => openLightbox(currentPreset));
+      document.getElementById('mo-btn-gallery').addEventListener('click', () => openLightbox(currentPreset));
+      document.getElementById('render-img-box').addEventListener('click', () => {
+        if (RENDER_META[currentPreset]) openLightbox(currentPreset);
+      });
+      document.getElementById('btn-close-lightbox').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox-modal') closeLightbox();
+      });
+      document.getElementById('btn-prev-render').addEventListener('click', () => openLightbox(stepPreset(-1)));
+      document.getElementById('btn-next-render').addEventListener('click', () => openLightbox(stepPreset(1)));
+
+      // Touch swipe support on mobile for render viewer & lightbox
+      bindSwipe(document.getElementById('render-img-box'), () => stepPreset(1), () => stepPreset(-1));
+      bindSwipe(document.getElementById('lightbox-stage'), () => openLightbox(stepPreset(1)), () => openLightbox(stepPreset(-1)));
+
+      // Keyboard navigation in lightbox
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('lightbox-modal');
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowRight') openLightbox(stepPreset(1));
+        else if (e.key === 'ArrowLeft') openLightbox(stepPreset(-1));
+      });
+
+      selectZone('main');
+      // Start on partition tab so user immediately sees the newly added 6 pegboard partition layouts!
+      switchCategory('shelf');
+      initChart();
+    });
+  </script>
+</body>
+</html>
